@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BigChange | Care Spaces — Discovery & Demonstration Summary</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bc-navy: #0D1B4B;
+    --bc-blue: #1E40C8;
+    --bc-sky: #3A8BFF;
+    --bc-sky-light: rgba(58,139,255,0.12);
+    --bc-white: #FFFFFF;
+    --bc-offwhite: #F4F6FB;
+    --bc-mid: #E8ECF5;
+    --bc-text: #1A2340;
+    --bc-muted: #5B6480;
+    --bc-accent: #00D4AA;
+    --bc-gold: #FFB800;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(13,27,75,0.10);
+    --shadow-lg: 0 12px 48px rgba(13,27,75,0.16);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bc-offwhite);
+    color: var(--bc-text);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── RECORDING BANNER ─────────────────────────────────────── */
+  .rec-banner {
+    background: linear-gradient(90deg, var(--bc-navy) 0%, var(--bc-blue) 100%);
+    padding: 13px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .rec-banner .pulse {
+    width: 10px; height: 10px;
+    background: #FF4C4C;
+    border-radius: 50%;
+    animation: pulse 1.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,76,76,0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(255,76,76,0); }
+  }
+  .rec-banner p {
+    color: rgba(255,255,255,0.92);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .rec-banner a {
+    color: var(--bc-white);
+    font-weight: 700;
+    text-decoration: none;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 13px;
+    transition: background 0.2s;
+  }
+  .rec-banner a:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── HEADER ───────────────────────────────────────────────── */
+  header {
+    background: var(--bc-navy);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--bc-sky);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-icon svg { width: 22px; height: 22px; }
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--bc-white);
+    letter-spacing: -0.3px;
+  }
+  .header-meta {
+    text-align: right;
+  }
+  .header-meta p {
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .header-meta strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--bc-navy) 0%, #1a2f7a 55%, var(--bc-blue) 100%);
+    padding: 72px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 40%, rgba(58,139,255,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 20% 80%, rgba(0,212,170,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    color: var(--bc-sky);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    color: var(--bc-white);
+    line-height: 1.15;
+    max-width: 700px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--bc-sky);
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 17px;
+    max-width: 520px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* ── STAT BAR ─────────────────────────────────────────────── */
+  .stat-bar {
+    background: var(--bc-white);
+    border-bottom: 1px solid var(--bc-mid);
+    padding: 0 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .stat-item {
+    padding: 28px 36px;
+    text-align: center;
+    border-right: 1px solid var(--bc-mid);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--bc-blue);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bc-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-top: 5px;
+  }
+
+  /* ── SECTION WRAPPER ──────────────────────────────────────── */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 32px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--bc-sky);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3.5vw, 36px);
+    color: var(--bc-navy);
+    margin-bottom: 40px;
+    line-height: 1.2;
+  }
+
+  /* ── ATTENDEE GRID ────────────────────────────────────────── */
+  .attendee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .attendee-card {
+    background: var(--bc-white);
+    border: 1px solid var(--bc-mid);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .attendee-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .attendee-avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+    color: var(--bc-white);
+  }
+  .av-prospect { background: linear-gradient(135deg, #2d4e9e, #1E40C8); }
+  .av-bigchange { background: linear-gradient(135deg, var(--bc-sky), var(--bc-blue)); }
+  .attendee-info h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bc-navy);
+    line-height: 1.2;
+  }
+  .attendee-info p {
+    font-size: 12px;
+    color: var(--bc-muted);
+    margin-top: 2px;
+  }
+  .attendee-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 4px;
+    display: inline-block;
+  }
+  .tag-prospect { background: rgba(30,64,200,0.09); color: var(--bc-blue); }
+  .tag-bc { background: rgba(58,139,255,0.12); color: var(--bc-sky); }
+
+  /* ── PAIN POINTS ──────────────────────────────────────────── */
+  .pain-list { display: flex; flex-direction: column; gap: 18px; }
+  .pain-item {
+    background: var(--bc-white);
+    border: 1px solid var(--bc-mid);
+    border-left: 4px solid var(--bc-blue);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+    transition: border-left-color 0.2s, transform 0.2s;
+  }
+  .pain-item:hover { border-left-color: var(--bc-sky); transform: translateX(4px); }
+  .pain-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: var(--bc-sky-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .pain-content h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--bc-navy);
+    margin-bottom: 5px;
+  }
+  .pain-content p {
+    font-size: 14px;
+    color: var(--bc-muted);
+    line-height: 1.55;
+  }
+
+  /* ── TABBED FEATURES ──────────────────────────────────────── */
+  .tabs-wrapper {
+    background: var(--bc-white);
+    border: 1px solid var(--bc-mid);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .tab-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--bc-navy);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .tab-btn {
+    padding: 14px 12px;
+    border: none;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: rgba(255,255,255,0.55);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.3;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    letter-spacing: 0.1px;
+  }
+  .tab-btn:nth-child(5n) { border-right: none; }
+  .tab-btn:nth-child(n+6) { border-top: 1px solid rgba(255,255,255,0.07); }
+  .tab-btn:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.04); }
+  .tab-btn.active {
+    color: var(--bc-white);
+    border-bottom-color: var(--bc-sky);
+    background: rgba(58,139,255,0.12);
+  }
+  @media (max-width: 640px) {
+    .tab-nav { grid-template-columns: repeat(2, 1fr); }
+    .tab-btn:nth-child(5n) { border-right: 1px solid rgba(255,255,255,0.07); }
+    .tab-btn:nth-child(2n) { border-right: none; }
+    .tab-btn:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.07); }
+  }
+  .tab-panels { padding: 32px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .tab-panel h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--bc-navy);
+    margin-bottom: 18px;
+  }
+  .tab-panel ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .tab-panel ul li {
+    font-size: 14.5px;
+    color: var(--bc-text);
+    line-height: 1.55;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tab-panel ul li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--bc-sky);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* ── PRICING ──────────────────────────────────────────────── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .pricing-card {
+    background: var(--bc-white);
+    border: 1px solid var(--bc-mid);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .pricing-card.featured {
+    border-color: var(--bc-blue);
+    box-shadow: 0 0 0 2px var(--bc-sky-light), var(--shadow-lg);
+  }
+  .pricing-badge {
+    position: absolute;
+    top: -10px; right: 16px;
+    background: var(--bc-blue);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+  .pricing-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--bc-muted);
+    margin-bottom: 10px;
+  }
+  .pricing-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    color: var(--bc-navy);
+    line-height: 1;
+  }
+  .pricing-amount span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--bc-muted);
+    font-weight: 400;
+  }
+  .pricing-desc {
+    font-size: 13.5px;
+    color: var(--bc-muted);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .pricing-note {
+    background: var(--bc-sky-light);
+    border-left: 3px solid var(--bc-sky);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    font-size: 13.5px;
+    color: var(--bc-text);
+    line-height: 1.55;
+  }
+  .pricing-note strong { color: var(--bc-navy); }
+
+  /* ── RECORDING SECTION ────────────────────────────────────── */
+  .recording-box {
+    background: var(--bc-white);
+    border: 1px solid var(--bc-mid);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .recording-box p {
+    font-size: 15px;
+    color: var(--bc-muted);
+    margin-bottom: 22px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--bc-blue) 0%, var(--bc-sky) 100%);
+    color: var(--bc-white);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 6px 24px rgba(30,64,200,0.30);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(30,64,200,0.40); }
+  .btn-icon { font-size: 18px; }
+
+  /* ── NEXT STEPS ───────────────────────────────────────────── */
+  .next-steps-card {
+    background: var(--bc-navy);
+    border-radius: var(--radius);
+    padding: 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .next-steps-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(58,139,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .next-steps-card .section-label { color: var(--bc-sky); }
+  .next-steps-card .section-title { color: var(--bc-white); margin-bottom: 28px; }
+  .steps-list { display: flex; flex-direction: column; gap: 16px; }
+  .step-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: rgba(58,139,255,0.2);
+    border: 1.5px solid rgba(58,139,255,0.5);
+    color: var(--bc-sky);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-row p {
+    color: rgba(255,255,255,0.82);
+    font-size: 14.5px;
+    padding-top: 6px;
+    line-height: 1.55;
+  }
+
+  /* ── FOOTER CONTACT ───────────────────────────────────────── */
+  footer {
+    background: var(--bc-navy);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 48px 40px;
+    text-align: center;
+  }
+  footer .logo-text { color: var(--bc-white); font-size: 20px; display: block; margin-bottom: 6px; }
+  footer .logo-mark { display: inline-flex; margin-bottom: 24px; }
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 32px;
+    margin-bottom: 20px;
+  }
+  .contact-info a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .contact-info a:hover { color: var(--bc-sky); }
+  .contact-info span {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+  }
+  .footer-name {
+    color: var(--bc-white);
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .footer-role {
+    color: rgba(255,255,255,0.45);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .footer-copy {
+    color: rgba(255,255,255,0.25);
+    font-size: 12px;
+    margin-top: 28px;
+  }
+
+  /* ── SECTION DIVIDERS ─────────────────────────────────────── */
+  .section-alt { background: var(--bc-white); }
+  .section-alt .section { padding: 64px 32px; }
+
+  /* ── SCROLL ANIMATIONS ────────────────────────────────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.08s; }
+  .fade-up:nth-child(3) { transition-delay: 0.16s; }
+  .fade-up:nth-child(4) { transition-delay: 0.24s; }
+  .fade-up:nth-child(5) { transition-delay: 0.32s; }
+  .fade-up:nth-child(6) { transition-delay: 0.40s; }
+
+  @media (max-width: 640px) {
+    header { padding: 18px 20px; }
+    .hero { padding: 52px 20px 60px; }
+    .section { padding: 48px 20px; }
+    .stat-item { padding: 22px 20px; }
+    .tab-panels { padding: 22px 18px; }
+    .next-steps-card { padding: 30px 22px; }
+    footer { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- RECORDING BANNER -->
+<div class="rec-banner">
+  <div class="pulse"></div>
+  <p>Your demonstration has been recorded and is ready to review.</p>
+  <a href="https://copilot.clari.com/guest/sharedCall/69f37a50c613ed1658c10190" target="_blank">▶ Watch Recording</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-mark">
+    <div class="logo-icon">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="8" height="8" rx="2" fill="white"/>
+        <rect x="12" y="2" width="8" height="8" rx="2" fill="white" opacity="0.6"/>
+        <rect x="2" y="12" width="8" height="8" rx="2" fill="white" opacity="0.6"/>
+        <rect x="12" y="12" width="8" height="8" rx="2" fill="white" opacity="0.3"/>
+      </svg>
+    </div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div class="header-meta">
+    <p>Prepared for <strong>Care Spaces</strong></p>
+    <p>Discovery &amp; Demonstration — <strong>April 2025</strong></p>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Your BigChange Journey Begins</div>
+  <h1>Built Around <em>Care Spaces</em></h1>
+  <p class="hero-sub">Everything discussed in your discovery and demonstration, summarised in one place — so you can make the right decision at your own pace.</p>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item fade-up">
+    <div class="stat-num">5</div>
+    <div class="stat-label">Field Engineers</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">~15</div>
+    <div class="stat-label">Subcontractors</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">5</div>
+    <div class="stat-label">Office Staff</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">UK-Wide</div>
+    <div class="stat-label">Coverage</div>
+  </div>
+
+</div>
+
+<!-- WHO WAS IN THE ROOM -->
+<div class="section-alt">
+  <div class="section">
+    <p class="section-label fade-up">The Meeting</p>
+    <h2 class="section-title fade-up">Who Was in the Room</h2>
+    <div class="attendee-grid">
+      <div class="attendee-card fade-up">
+        <div class="attendee-avatar av-prospect">BC</div>
+        <div class="attendee-info">
+          <h4>Brinley Campbell</h4>
+          <p>Systems &amp; Operations</p>
+          <span class="attendee-tag tag-prospect">Care Spaces</span>
+        </div>
+      </div>
+      <div class="attendee-card fade-up">
+        <div class="attendee-avatar av-prospect">R</div>
+        <div class="attendee-info">
+          <h4>Rebecca</h4>
+          <p>EA / Operations</p>
+          <span class="attendee-tag tag-prospect">Care Spaces</span>
+        </div>
+      </div>
+      <div class="attendee-card fade-up">
+        <div class="attendee-avatar av-bigchange">AI</div>
+        <div class="attendee-info">
+          <h4>Arab Ismail</h4>
+          <p>Account Executive</p>
+          <span class="attendee-tag tag-bc">BigChange</span>
+        </div>
+      </div>
+      <div class="attendee-card fade-up">
+        <div class="attendee-avatar av-bigchange">DS</div>
+        <div class="attendee-info">
+          <h4>Dave Shaw</h4>
+          <p>Sales Engineer</p>
+          <span class="attendee-tag tag-bc">BigChange</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<div class="section">
+  <p class="section-label fade-up">What We Heard</p>
+  <h2 class="section-title fade-up">Your Current Challenges</h2>
+  <div class="pain-list">
+
+    <div class="pain-item fade-up">
+      <div class="pain-icon">📋</div>
+      <div class="pain-content">
+        <h4>Fragmented, Manual Field Processes</h4>
+        <p>Engineers submit job forms as PDFs and send site photos via WhatsApp. Office staff then manually collate everything before sending to clients — a time-consuming and error-prone process that slows the whole team down.</p>
+      </div>
+    </div>
+
+    <div class="pain-item fade-up">
+      <div class="pain-icon">🗂️</div>
+      <div class="pain-content">
+        <h4>No Single System — Everything Fragmented</h4>
+        <p>Servicing runs off spreadsheets in OneDrive, sales use Pipedrive, finance uses ENApps, HR timesheets live in Sage HR, and jobs land in shared calendars. No two people in the business use the same system the same way — nothing talks to anything else.</p>
+      </div>
+    </div>
+
+    <div class="pain-item fade-up">
+      <div class="pain-icon">📅</div>
+      <div class="pain-content">
+        <h4>Service Scheduling Still on Spreadsheets</h4>
+        <p>Service schedules are managed manually in a shared spreadsheet. With assets requiring servicing once or twice a year, keeping track of what's due, who's assigned, and what's been completed is a persistent headache — particularly for your service manager Louise.</p>
+      </div>
+    </div>
+
+    <div class="pain-item fade-up">
+      <div class="pain-icon">👥</div>
+      <div class="pain-content">
+        <h4>Complex Client Relationships — Council, OTs, and Tenants</h4>
+        <p>Work is often authorised by a council or occupational therapist, while the actual service is delivered at a residential property. Managing communications, job notes, and invoicing across these layered relationships is difficult without a structured parent/child contact model.</p>
+      </div>
+    </div>
+
+    <div class="pain-item fade-up">
+      <div class="pain-icon">🔧</div>
+      <div class="pain-content">
+        <h4>No Equipment History or Asset Visibility</h4>
+        <p>There's no quick way to see what equipment is installed at a given property, review its service history, or pull up job records on the spot when a customer calls. This slows response times and increases reliance on institutional knowledge.</p>
+      </div>
+    </div>
+
+    <div class="pain-item fade-up">
+      <div class="pain-icon">🧾</div>
+      <div class="pain-content">
+        <h4>Expense Capture is Entirely Manual</h4>
+        <p>Field engineers submit expenses by emailing receipts — there's no connection to specific jobs, no live reporting, and no automated flow into accounts. Reconciling costs against work completed is entirely a manual effort.</p>
+      </div>
+    </div>
+
+    <div class="pain-item fade-up">
+      <div class="pain-icon">⚙️</div>
+      <div class="pain-content">
+        <h4>Key People Overstretched by Administrative Work</h4>
+        <p>Important team members — including your service manager and senior directors — are spending significant time on tasks that should be automated or self-serve. This limits their ability to develop the team, focus on growth, and do the work only they can do.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section-alt">
+  <div class="section">
+    <p class="section-label fade-up">The Demonstration</p>
+    <h2 class="section-title fade-up">What We Showed You Today</h2>
+    <div class="tabs-wrapper fade-up">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="showTab('app')">Engineer App</button>
+        <button class="tab-btn" onclick="showTab('schedule')">Scheduling</button>
+        <button class="tab-btn" onclick="showTab('worksheets')">Worksheets &amp; Job Reports</button>
+        <button class="tab-btn" onclick="showTab('crm')">CRM &amp; Contacts</button>
+        <button class="tab-btn" onclick="showTab('assets')">Asset Management</button>
+        <button class="tab-btn" onclick="showTab('map')">Map View</button>
+        <button class="tab-btn" onclick="showTab('alerts')">Alerts &amp; Automations</button>
+        <button class="tab-btn" onclick="showTab('financials')">Financials &amp; Expenses</button>
+        <button class="tab-btn" onclick="showTab('subcon')">Subcontractors</button>
+        <button class="tab-btn" onclick="showTab('integrations')">Integrations &amp; Data</button>
+      </div>
+      <div class="tab-panels">
+
+        <div class="tab-panel active" id="tab-app">
+          <h3>Engineer App</h3>
+          <ul>
+            <li>Simple iOS and Android app downloadable on personal phones or company tablets — the only thing your engineers need to start and end their day</li>
+            <li>Engineers see their job list for the day (or a configurable future window), each with a full job folder: contact details, customer notes, site attachments, and technical guides</li>
+            <li>Live, two-way updates between office and engineer — notes added in the office appear on the app instantly, no WhatsApp required</li>
+            <li>Engineers can log timesheets, request absences, log expenses, and message the office — all from one app, eliminating the need for Sage HR and separate tools</li>
+            <li>You control what engineers can see and action — including whether subcontractors can access unscheduled jobs or client information</li>
+            <li>Built-in enforcement rules: engineers can be required to complete a workflow before closing a job, ensuring nothing is missed</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-schedule">
+          <h3>Scheduling &amp; Diary Management</h3>
+          <ul>
+            <li>Visual daily, weekly, and monthly diary views — with colour-coded job tiles showing live status (in progress, completed, issues flagged)</li>
+            <li>Chevrons show drive time between jobs, factoring in live traffic — so you can immediately spot where there's a risk of an engineer being late</li>
+            <li>Smart job allocation: the system scans all engineer diaries and recommends who is nearest to a new job within a given timeframe, saving hours of manual planning</li>
+            <li>Drag and drop to reassign a job — the engineer is notified instantly and the tile reflects the change in real time</li>
+            <li>Annual leave and unavailability is displayed directly in the schedule view, so you never accidentally assign a job to someone who is off</li>
+            <li>Customisable list views with saved filters — e.g. "all service jobs due this month that are unscheduled" — visible to specific users or the whole team</li>
+            <li>Job flags let you track lifecycle stages: Works Required → Quoted → Accepted → Booked → Completed → Ready for Invoicing — all automatable</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-worksheets">
+          <h3>Worksheets &amp; Job Reports</h3>
+          <ul>
+            <li>Fully customisable digital worksheets built by you via a drag-and-drop designer — no developer needed</li>
+            <li>Define exactly when a worksheet is completed: before travel, on arrival, during the job, before sign-off — or set office-side pre-job checklists</li>
+            <li>Conditional branching: if an engineer selects "Hoist — Model X," the system automatically routes them to the correct service checklist for that machine — no office intervention needed</li>
+            <li>Every photo taken through the app is automatically stamped with date, time, address, and GPS coordinates — irrefutable proof of attendance and work carried out</li>
+            <li>Customers can sign off digitally on the engineer's device — or receive a QR code or link to sign on their own phone if they prefer not to share devices</li>
+            <li>On completion, a branded job report is generated instantly and can be automatically emailed to the client — no manual collation, no delay</li>
+            <li>Different worksheet templates can be assigned per job type, equipment type, or site — so your bathing adaptation checklist and hoist checklist are always served to the right job</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-crm">
+          <h3>CRM &amp; Contact Management</h3>
+          <ul>
+            <li>Parent and child contact relationships: invoice and communicate with the council or OT as the parent, while the job is logged at the tenant's property as the child — exactly matching your billing structure</li>
+            <li>Every client has a dedicated folder with attachments, job history, notes, and contact details — so OneDrive as a document store becomes redundant</li>
+            <li>Customer-specific notes (e.g. vulnerable resident, hard of hearing) can be attached to the contact and surface automatically in every job at that address</li>
+            <li>Search by name or postcode and immediately see what equipment is installed, what jobs have been done, and what's due — ideal for handling incoming calls quickly</li>
+            <li>Bulk import of existing contacts and contracts as part of your onboarding, so you're not starting from scratch</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-assets">
+          <h3>Asset &amp; Equipment Management</h3>
+          <ul>
+            <li>Every installed asset (hoist, lift, bath adaptation, etc.) is logged against a specific contact/property with its own history, service records, and photographs</li>
+            <li>When a customer calls, you can pull up their property and immediately see every asset on site, when it was last serviced, and what was done</li>
+            <li>Equipment-level worksheets: service questions can be attached directly to an asset type so the correct form is automatically triggered whenever that piece of equipment is worked on</li>
+            <li>Van stock and warehouse stock managed with live quantities, pick lists, and reorder level alerts — so you always know what your engineers have in their vehicles before they set off</li>
+            <li>Stock movements are tracked and logged against specific jobs — giving you a clear picture of what was used, where, and by whom</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-map">
+          <h3>Map View</h3>
+          <ul>
+            <li>Live map showing where all engineers and vehicles are right now — based on app GPS and hardware vehicle tracker (BigChange installs trackers and replaces your existing Webfleet units at no extra cost)</li>
+            <li>Click on any engineer to see their journey history: stops, duration at each site, and current location</li>
+            <li>Pin outstanding or upcoming jobs on the map — colour-coded by job type — to visually plan who should go where</li>
+            <li>Draw territory boundaries on the map to assign subcontractor patches by region — useful for your nationwide coverage</li>
+            <li>Congestion charge and clean air zone detection: if an engineer enters a charge zone, the relevant fee is automatically added to that job's invoice — no manual reconciliation</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-alerts">
+          <h3>Alerts &amp; Automations</h3>
+          <ul>
+            <li>Automated client notifications at every stage: job booked, engineer en route (with ETA and photo), arriving tomorrow — all sent without anyone in the office doing anything</li>
+            <li>Automated confirmation requests: when a job is scheduled, the tenant or council contact receives a link to confirm — the tile turns green when confirmed, red if not, so you can see at a glance who to chase</li>
+            <li>If an engineer marks no access, an automated alert can notify the office, send an apology text to the client, and create a follow-up job — all in seconds</li>
+            <li>Two-way SMS is coming soon — in the meantime, outbound alerts go from your Care Spaces name; all email communications are white-labelled from your own address</li>
+            <li>Internal alerts can trigger based on job outcomes — e.g. if an engineer flags "further work required," a notification lands with the right person in the office automatically</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-financials">
+          <h3>Financials &amp; Expense Capture</h3>
+          <ul>
+            <li>Engineers log expenses directly against jobs in the app — including a photo of the receipt — so every cost is tied to the right job from the start</li>
+            <li>Travel costs, parking, and materials all appear as line items in the job folder, ready for review and invoicing</li>
+            <li>Nominal codes can be assigned per financial line and per department (e.g. Installs vs Servicing) — supporting your accounting reconciliation requirements</li>
+            <li>Financial data can be exported in a format readable by your accounting system, including ENApps — a custom export blueprint can be built to match the format they require</li>
+            <li>Congestion and toll charges are auto-logged to the relevant jobs — removing the need for manual expense cross-referencing by your accounts team</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-subcon">
+          <h3>Subcontractor Management</h3>
+          <ul>
+            <li>Subcontractors use the same BigChange app as your direct engineers — but with a simplified, limited view that only shows the jobs assigned to them</li>
+            <li>No licence fee for subcontractors — you're billed £1 per job completed, making it fully flexible and cost-effective for ad-hoc usage</li>
+            <li>You control exactly what information subcontractors can see — client details, unscheduled jobs, and other sensitive data can be restricted</li>
+            <li>Subcontractors can complete worksheets, capture photos, and submit job reports on the same platform — giving you consistent records regardless of who does the work</li>
+            <li>Geographic territories can be mapped to subcontractor patches so job allocation is intuitive and visible</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="tab-integrations">
+          <h3>Integrations &amp; Data Import/Export</h3>
+          <ul>
+            <li>BigChange has an open REST API — and your ENApps system also exposes API endpoints, meaning integration between the two systems is technically feasible, to be explored further</li>
+            <li>Your planned data warehouse will serve as a central integration layer — BigChange can connect to it to exchange data without relying on ENApps directly</li>
+            <li>Bulk import available for contacts, contracts, equipment, jobs, and more — templates provided by your onboarding manager during setup</li>
+            <li>Export functions available throughout the platform: job lists, financial data, CRM records — all downloadable in CSV or configured formats for your existing tools</li>
+            <li>Van stock can be managed within BigChange, reducing reliance on ENApps for field-level stock tracking</li>
+            <li>BigChange's professional services team and partner network can support bespoke integrations where needed</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="section">
+  <p class="section-label fade-up">Investment</p>
+  <h2 class="section-title fade-up">Pricing — As Discussed</h2>
+
+  <div class="pricing-grid">
+    <div class="pricing-card fade-up">
+      <div class="pricing-label">Platform Fee</div>
+      <div class="pricing-amount">£200 <span>/ month</span></div>
+      <div class="pricing-desc">A fixed monthly platform charge covering onboarding support, ongoing technical support, and platform development. Replaces the old one-off implementation fee — so there's no large upfront cost.</div>
+    </div>
+    <div class="pricing-card featured fade-up">
+      <div class="pricing-badge">Per User</div>
+      <div class="pricing-label">User Licence</div>
+      <div class="pricing-amount">£79 <span>/ user / month</span></div>
+      <div class="pricing-desc">For all office and field staff employed directly by Care Spaces. Based on your team size of ~10 users (5 field + 5 office), this works out at approximately £790/month before the platform fee.</div>
+    </div>
+    <div class="pricing-card fade-up">
+      <div class="pricing-label">Subcontractors</div>
+      <div class="pricing-amount">£1 <span>/ job</span></div>
+      <div class="pricing-desc">No licence fee for subcontractors. You're billed £1 per job they complete through the platform — fully flexible and only payable when they're actively working for you.</div>
+    </div>
+  </div>
+
+  <div class="pricing-grid" style="margin-top:0">
+    <div class="pricing-card fade-up">
+      <div class="pricing-label">Hardwired Vehicle Tracking</div>
+      <div class="pricing-amount">£0 <span>extra</span></div>
+      <div class="pricing-desc">Hardwired vehicle tracking is included within the user licence for field users. BigChange will remove your existing Webfleet trackers and fit ours — at no additional cost.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RECORDING -->
+<div class="section-alt">
+  <div class="section">
+    <p class="section-label fade-up">Meeting Recording</p>
+    <h2 class="section-title fade-up">Revisit the Demonstration</h2>
+    <div class="recording-box fade-up">
+      <p>Your full demonstration has been recorded via Clari. Share it with any colleagues or stakeholders who weren't able to join — everything covered is captured in detail.</p>
+      <a class="btn-primary" href="https://copilot.clari.com/guest/sharedCall/69f37a50c613ed1658c10190" target="_blank">
+        <span class="btn-icon">▶</span>
+        Watch the Full Recording
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- NEXT STEPS -->
+<div class="section">
+  <div class="next-steps-card">
+    <p class="section-label">What Happens Next</p>
+    <h2 class="section-title">Next Steps</h2>
+    <div class="steps-list">
+      <div class="step-row fade-up">
+        <div class="step-num">1</div>
+        <p>Arab will share this summary document and the meeting recording with Brinley and Rebecca today, so everything discussed is captured in one place.</p>
+      </div>
+      <div class="step-row fade-up">
+        <div class="step-num">2</div>
+        <p>Rebecca will gather feedback from the installs team and Louise (service manager) to build a prioritised list of requirements — Red (urgent), Amber (would improve), Green (nice to have in time).</p>
+      </div>
+      <div class="step-row fade-up">
+        <div class="step-num">3</div>
+        <p>Brinley and the Care Spaces team will review internally, discuss with relevant stakeholders, and come back to Arab within approximately one week with their thoughts and any questions.</p>
+      </div>
+      <div class="step-row fade-up">
+        <div class="step-num">4</div>
+        <p>A follow-up call will be scheduled — whether that's to dive deeper into a specific process, involve further stakeholders, or discuss a bespoke pricing proposal. Arab will accommodate whatever Care Spaces needs next.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-mark">
+    <div class="logo-icon">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="8" height="8" rx="2" fill="white"/>
+        <rect x="12" y="2" width="8" height="8" rx="2" fill="white" opacity="0.6"/>
+        <rect x="2" y="12" width="8" height="8" rx="2" fill="white" opacity="0.6"/>
+        <rect x="12" y="12" width="8" height="8" rx="2" fill="white" opacity="0.3"/>
+      </svg>
+    </div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div class="footer-name">Arab Ismail</div>
+  <div class="footer-role">Account Executive, BigChange</div>
+  <div class="contact-info">
+    <a href="tel:07495560046">📞 07495 560046</a>
+    <a href="mailto:arab.ismail@bigchange.com">✉️ arab.ismail@bigchange.com</a>
+    <a href="https://www.bigchange.com" target="_blank">🌐 bigchange.com</a>
+  </div>
+  <p class="footer-copy">This document was prepared exclusively for Care Spaces following your BigChange discovery and demonstration call. © BigChange 2025.</p>
+</footer>
+
+<script>
+  // Tab switching
+  function showTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
